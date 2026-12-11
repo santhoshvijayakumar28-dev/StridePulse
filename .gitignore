@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.aistudio/
+backend-fastapi/.venv/
+backend-fastapi/__pycache__/
+__pycache__/
+*.pyc

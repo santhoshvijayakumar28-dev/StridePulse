@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "AthleteProfile": {
+      "title": "AthleteProfile",
+      "description": "Authenticated athlete profile and performance targets.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "primarySport": {
+          "type": "string",
+          "enum": ["Running", "Cycling", "Triathlon", "Swimming", "Football", "Basketball", "Tennis", "Strength"],
+          "maxLength": 32
+        },
+        "fitnessLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced", "Competitive"],
+          "maxLength": 32
+        },
+        "weeklyDistanceGoalKm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "dietPreference": {
+          "type": "string",
+          "enum": ["Balanced", "High-Carb Endurance", "High-Protein", "Vegetarian", "Vegan", "Mediterranean"],
+          "maxLength": 32
+        },
+        "targetEvent": { "type": "string", "maxLength": 120 },
+        "sampleSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "primarySport",
+        "fitnessLevel",
+        "weeklyDistanceGoalKm",
+        "weightKg",
+        "dietPreference",
+        "targetEvent",
+        "sampleSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Logged athletic workout with optional bounded GPS route points.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sport": { "type": "string", "maxLength": 32 },
+        "dateISO": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "distanceKm": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "elevationGainM": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "perceivedEffort": { "type": "number" },
+        "avgHeartRate": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "routePoints": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "sport",
+        "dateISO",
+        "distanceKm",
+        "durationSec",
+        "elevationGainM",
+        "caloriesBurned",
+        "perceivedEffort",
+        "avgHeartRate",
+        "notes",
+        "routePoints",
+        "createdAt"
+      ]
+    },
+    "TrainingPlan": {
+      "title": "TrainingPlan",
+      "description": "AI-generated 7-day sport-specific training microcycle.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sport": { "type": "string", "maxLength": 32 },
+        "goal": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "experienceLevel": { "type": "string", "maxLength": 32 },
+        "daysPerWeek": { "type": "number" },
+        "coachSummary": { "type": "string", "maxLength": 800 },
+        "weeklyTargetSummary": { "type": "string", "maxLength": 240 },
+        "sessions": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "planTitle",
+        "sport",
+        "goal",
+        "experienceLevel",
+        "daysPerWeek",
+        "coachSummary",
+        "weeklyTargetSummary",
+        "sessions",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged athlete meal with macros and hydration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateISO": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "timing": { "type": "string", "maxLength": 24 },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "hydrationMl": { "type": "number" },
+        "nutritionNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "dateISO",
+        "name",
+        "timing",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "hydrationMl",
+        "nutritionNote",
+        "createdAt"
+      ]
+    },
+    "RecoveryLog": {
+      "title": "RecoveryLog",
+      "description": "Daily athlete recovery check-in and AI readiness protocol.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateISO": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "sleepHours": { "type": "number" },
+        "restingHr": { "type": "number" },
+        "soreness": { "type": "number" },
+        "energy": { "type": "number" },
+        "stress": { "type": "number" },
+        "soreAreas": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "readinessStatus": { "type": "string", "enum": ["Ready", "Moderate", "Recover"], "maxLength": 16 },
+        "readinessScore": { "type": "number" },
+        "headline": { "type": "string", "maxLength": 140 },
+        "loadAnalysis": { "type": "string", "maxLength": 600 },
+        "trainingModification": { "type": "string", "maxLength": 600 },
+        "mobilityProtocol": { "type": "array" },
+        "sleepAndHydrationTips": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "dateISO",
+        "sleepHours",
+        "restingHr",
+        "soreness",
+        "energy",
+        "stress",
+        "soreAreas",
+        "notes",
+        "readinessStatus",
+        "readinessScore",
+        "headline",
+        "loadAnalysis",
+        "trainingModification",
+        "mobilityProtocol",
+        "sleepAndHydrationTips",
+        "createdAt"
+      ]
+    },
+    "CoachMessage": {
+      "title": "CoachMessage",
+      "description": "Conversational AI Performance Coach message history with optional RAG source citations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"], "maxLength": 16 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "toolsUsed": { "type": "array" },
+        "retrievedSources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "toolsUsed", "createdAt"]
+    },
+    "MemoryChunk": {
+      "title": "MemoryChunk",
+      "description": "Embedded athlete history or custom note chunk with L2-normalized vector for semantic RAG retrieval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": {
+          "type": "string",
+          "enum": ["activity", "recovery", "meal", "plan", "note"],
+          "maxLength": 16
+        },
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chunkIndex": { "type": "number" },
+        "dateISO": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "embedding": { "type": "array" },
+        "embeddingModel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "sourceType",
+        "sourceId",
+        "chunkIndex",
+        "dateISO",
+        "title",
+        "content",
+        "embedding",
+        "embeddingModel",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/AthleteProfile" },
+      "description": "Owner-isolated athlete profile document."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Logged workouts and GPS routes owned by the athlete."
+    },
+    "/users/{userId}/trainingPlans/{planId}": {
+      "schema": { "$ref": "#/entities/TrainingPlan" },
+      "description": "Sport-specific AI-generated weekly training plans."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Daily nutrition and hydration meal entries."
+    },
+    "/users/{userId}/recoveryLogs/{logId}": {
+      "schema": { "$ref": "#/entities/RecoveryLog" },
+      "description": "Daily biometric recovery check-ins and AI readiness protocols."
+    },
+    "/users/{userId}/coachMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoachMessage" },
+      "description": "Streaming AI Performance Coach conversation history."
+    },
+    "/users/{userId}/memoryChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MemoryChunk" },
+      "description": "Vector-embedded athlete memory chunks for semantic RAG retrieval."
+    }
+  }
+}

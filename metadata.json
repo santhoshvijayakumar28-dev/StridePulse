@@ -1,0 +1,6 @@
+{
+  "name": "StridePulse",
+  "description": "Athletic activity tracker and GenAI performance coaching platform featuring GPS route mapping, sport-specific training plans, adaptive diet & fueling assistance, recovery readiness analysis, and a streaming AI coach.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

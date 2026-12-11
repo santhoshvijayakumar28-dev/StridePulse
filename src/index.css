@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #09090b;
+  --color-surface: #121318;
+  --color-surface-raised: #181a21;
+  --color-ink: #fafafa;
+  --color-ink-muted: #a1a1aa;
+  --color-accent: #c6f135;
+  --color-accent-hover: #b4e022;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    color-scheme: dark;
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+  }
+}
+
+/* Subtle athletic studio surface card */
+.studio-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.008) 100%), #121318;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom slim dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Prose styling for AI Coach markdown output on dark surfaces */
+.coach-prose p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+  color: #e4e4e7;
+}
+.coach-prose p:last-child {
+  margin-bottom: 0;
+}
+.coach-prose ul,
+.coach-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  color: #e4e4e7;
+}
+.coach-prose ul {
+  list-style-type: disc;
+}
+.coach-prose ol {
+  list-style-type: decimal;
+}
+.coach-prose li {
+  margin-bottom: 0.3rem;
+  line-height: 1.55;
+}
+.coach-prose strong {
+  font-weight: 600;
+  color: #fafafa;
+}
+.coach-prose h3,
+.coach-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.35rem;
+  color: #c6f135;
+}
+.coach-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c6f135;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+}
