@@ -114,9 +114,7 @@ def health() -> dict[str, Any]:
     }
 
 
-# =============================================================================
-# POSTGRESQL CRUD ENDPOINTS (/api/data/*)
-# =============================================================================
+# POSTGRESQL CRUD ENDPOINTS (/api/data
 
 
 @app.get("/api/data/bootstrap")
@@ -252,9 +250,8 @@ def delete_memory_chunk_route(
     return {"ok": True}
 
 
-# =============================================================================
 # GENAI & POSTGRESQL PGVECTOR RAG ENDPOINTS (/api/ai/*)
-# =============================================================================
+
 
 
 @app.post("/api/ai/rag/embed-batch")

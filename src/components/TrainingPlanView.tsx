@@ -85,7 +85,17 @@ export function TrainingPlanView({
         daysPerWeek,
         coachSummary: generated.coachSummary,
         weeklyTargetSummary: generated.weeklyTargetSummary,
-        sessions: generated.sessions.map((s) => ({ ...s, completed: false })),
+        sessions: (generated.sessions ?? []).map((s) => ({
+          ...s,
+          drills: Array.isArray(s.drills)
+            ? s.drills.map((d) => String(d).trim()).filter(Boolean)
+            : typeof s.drills === 'string' &&
+              s.drills &&
+              !['none', 'none.', 'n/a', '-'].includes((s.drills as string).trim().toLowerCase())
+            ? (s.drills as string).split(',').map((d) => d.trim()).filter(Boolean)
+            : [],
+          completed: false,
+        })),
       });
       setSelectedPlanId(null);
     } catch (err) {

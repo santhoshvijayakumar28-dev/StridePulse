@@ -1,5 +1,5 @@
 from typing import Any, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 SportType = Literal[
@@ -65,6 +65,20 @@ class TrainingSessionSchema(BaseModel):
     drills: list[str] = Field(default_factory=list)
     recoveryTip: str = Field(default="", max_length=200)
     completed: bool = False
+    
+    @field_validator("drills", mode="before")
+    @classmethod
+    def coerce_drills(cls, v: Any) -> list[str]:
+        if v is None:
+            return []
+        if isinstance(v, str):
+            trimmed = v.strip()
+            if not trimmed or trimmed.lower() in {"none", "none.", "n/a", "-"}:
+                return []
+            return [s.strip() for s in trimmed.split(",") if s.strip()]
+        if isinstance(v, list):
+            return [str(item).strip() for item in v if str(item).strip()]
+        return [str(v)]
 
 
 class TrainingPlanCreateRequest(BaseModel):
